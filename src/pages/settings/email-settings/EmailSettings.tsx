@@ -36,6 +36,7 @@ import { useDisableSettingsField } from '$app/common/hooks/useDisableSettingsFie
 import { SettingsLabel } from '$app/components/SettingsLabel';
 import { useEmailProviders } from './common/hooks/useEmailProviders';
 import { SMTPMailDriver } from './common/components/SMTPMailDriver';
+import { TestEmailProviderButton } from './common/components/TestEmailProviderButton';
 import { proPlan } from '$app/common/guards/guards/pro-plan';
 import { enterprisePlan } from '$app/common/guards/guards/enterprise-plan';
 import reactStringReplace from 'react-string-replace';
@@ -598,6 +599,16 @@ export function EmailSettings() {
 
           {company?.settings.email_sending_method === 'smtp' && (
             <SMTPMailDriver />
+          )}
+
+          {[
+            'default',
+            'client_mailgun',
+            'client_postmark',
+            'client_brevo',
+            'client_ses',
+          ].includes(company?.settings.email_sending_method || 'default') && (
+            <TestEmailProviderButton />
           )}
 
           <div className="px-4 sm:px-6 py-4">
